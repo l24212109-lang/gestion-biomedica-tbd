@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión | SCEO-SS</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+    <main class="acceso">
+
+        <h1>SCEO-SS</h1>
+
+        <p>Instituto Tecnológico de Tijuana</p>
+
+        <p id="aviso" class="aviso-error" role="status" hidden></p>
+
+        <form method="POST" action="/login">
+
+            <h2>Iniciar sesión</h2>
+
+            <label for="nombre_usuario">
+                Nombre de usuario:
+            </label>
+
+            <input
+                type="text"
+                id="nombre_usuario"
+                name="nombre_usuario"
+                maxlength="50"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">
+                Contraseña:
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">
+                Iniciar sesión
+            </button>
+
+            <p>
+                ¿No tienes cuenta?
+                <a href="/registro">Crear cuenta</a>
+            </p>
+
+        </form>
+
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const errorMsg = params.get('error');
+        if (errorMsg) {
+            const aviso = document.getElementById('aviso');
+            aviso.textContent = errorMsg;
+            aviso.hidden = false;
+        }
+    </script>
+
+</body>
+</html>

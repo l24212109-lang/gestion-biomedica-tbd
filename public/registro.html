@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro | SCEO-SS</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+    <main class="acceso">
+
+        <h1>SCEO-SS</h1>
+
+        <p id="aviso" class="aviso-error" role="status" hidden></p>
+
+        <form action="/registrar" method="POST">
+
+            <h2>Registro de usuario</h2>
+
+            <label for="nombre_usuario">
+                Nombre de usuario:
+            </label>
+
+            <input
+                type="text"
+                id="nombre_usuario"
+                name="nombre_usuario"
+                maxlength="50"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">
+                Contraseña:
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
+
+            <label for="codigo_acceso">
+                Código de registro:
+            </label>
+
+            <input
+                type="text"
+                id="codigo_acceso"
+                name="codigo_acceso"
+                maxlength="64"
+                required
+            >
+
+            <p>
+                Solicita tu código de registro al administrador del sistema escolar.
+            </p>
+
+            <button type="submit">
+                Registrar cuenta
+            </button>
+
+            <p>
+                ¿Ya tienes cuenta?
+                <a href="/login">Inicia sesión</a>
+            </p>
+
+        </form>
+
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const mensaje = params.get('error') || params.get('mensaje');
+        if (mensaje) {
+            const aviso = document.getElementById('aviso');
+            aviso.textContent = mensaje;
+            aviso.className = params.get('error') ? 'aviso-error' : 'aviso-ok';
+            aviso.hidden = false;
+        }
+    </script>
+
+</body>
+</html>
